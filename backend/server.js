@@ -102,7 +102,12 @@ app.post(
         try {
           console.log(`Trying HALIÉ AI Space: ${space}`);
 
-          const ai = await Client.connect(space);
+          const ai = await Client.connect(
+  space,
+  process.env.HF_TOKEN
+    ? { token: process.env.HF_TOKEN }
+    : {}
+);
 
           const prediction = await ai.predict("/tryon", [
             handle_file(person.buffer),
